@@ -1,0 +1,43 @@
+import random
+
+# === Store Interaction ===
+print("Hello! Welcome to Haadi's Tech")
+name = input("What's your name? ")
+
+menu = ["iPad", "Apple Watch", "iPhone", "MacBook Air", "MacBook Pro", "AirPods"]
+print(f"{name}, here’s what we have in stock: {', '.join(menu)}")
+
+choice = input(f"{name}, what would you like? ")
+print("Sounds good! I’ll get that ready for you.")
+input("Are you switching from Android to Apple? ")
+print("That will be $2000.\n")
+
+# === Payment Simulator ===
+class PaymentProcessor:
+    def __init__(self, balance=1000):
+        self.balance = balance
+
+    def check_balance(self):
+        print(f"Your current balance is ${self.balance:.2f}")
+
+    def process_payment(self, amount):
+        if amount <= 0:
+            print("Invalid amount. Enter a positive number.")
+            return
+        if self.balance >= amount:
+            self.balance -= amount
+            print(f"Payment successful! ${amount:.2f} deducted.")
+        else:
+            print("Insufficient funds. Payment failed.")
+
+def main():
+    print("Welcome to the Payment Simulator")
+    processor = PaymentProcessor()
+
+    while True:
+        choice = input("\n1. Check Balance\n2. Make Payment\n3. Quit\nSelect an option: ")
+        if choice == "1":
+            processor.check_balance()
+        elif choice == "2":
+            try:
+                amount = float(input("Enter payment amount
